@@ -5,7 +5,7 @@ api = "0.2"
 description = "Scrobbles what you play to Last.fm and updates your now playing."
 
 [permissions]
-network = ["ws.audioscrobbler.com"]
+network = ["ws.audioscrobbler.com", "www.last.fm"]
 storage = "own"
 
 [integration]
@@ -24,17 +24,3 @@ label = "Shared Secret"
 kind = "secret"
 required = true
 help = "https://www.last.fm/api/account/create (Kopuz keeps it as a secret)"
-
-[[integration.field]]
-key = "username"
-label = "Username"
-kind = "text"
-required = true
-help = "Username used for account sign-in."
-
-[[integration.field]]
-key = "password"
-label = "Password"
-kind = "secret"
-required = true
-help = "Password used for account sign-in; (Kopuz keeps it as a secret)."

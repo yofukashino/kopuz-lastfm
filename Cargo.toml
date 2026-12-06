@@ -21,6 +21,7 @@ needless_return = "allow"
 md-5 = "0.10"
 kopuz-plugin-sdk = { git = "https://github.com/Kopuz-org/kopuz" }
 serde_json = "1"
+url = "2"
 
 [profile.release]
 opt-level = "s"
