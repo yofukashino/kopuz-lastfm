@@ -21,7 +21,7 @@ jobs:
       - run: cargo fmt -- --check
       - run: cargo clippy --all-targets -- -D warnings
       - name: Package
-        run: make package "${GITHUB_REF_NAME}" 
+        run: make package
       - uses: actions/upload-artifact@v4
         with:
           name: kopuz-lastfm
