@@ -94,7 +94,6 @@ impl Tracker {
         if let Some(s) = self.running_since.take() {
             self.played_secs += now.saturating_sub(s).try_into().unwrap_or(u32::MAX);
         }
-        
         return vec![];
     }
 

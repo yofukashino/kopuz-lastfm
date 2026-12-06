@@ -1,7 +1,6 @@
 use md5::{Digest, Md5};
 use std::collections::BTreeMap;
 
-
 pub fn signed_request(
     method: &str,
     api_key: &str,

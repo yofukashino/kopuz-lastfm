@@ -212,9 +212,7 @@ impl Integration for LastFm {
                     time,
                     false,
                 )
-            }
-
-            else if let Action::Scrobble {
+            } else if let Action::Scrobble {
                 track,
                 started_unix,
             } = action
