@@ -5,7 +5,9 @@ pub mod scrobbler;
 pub mod user;
 pub mod util;
 
-use crate::consts::{API_ROOT, CALLBACK_PATH, CALLBACK_PORT, LAST_FM_AUTH_API, RETRY_AFTER_SECS, SESSION_SLOT};
+use crate::consts::{
+    API_ROOT, CALLBACK_PATH, CALLBACK_PORT, LAST_FM_AUTH_API, RETRY_AFTER_SECS, SESSION_SLOT,
+};
 use crate::retries::Retries;
 use crate::scrobbler::{Action, Tracker};
 
@@ -87,7 +89,7 @@ impl LastFm {
         }
 
         let authorize_url = Url::parse_with_params(
-            &LAST_FM_AUTH_API,
+            LAST_FM_AUTH_API,
             &[
                 ("api_key", self.key.to_owned()),
                 (
