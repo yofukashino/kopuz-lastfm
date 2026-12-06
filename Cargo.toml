@@ -15,6 +15,7 @@ crate-type = ["cdylib", "rlib"]
 [lints.clippy]
 print_stdout = "deny"
 print_stderr = "deny"
+needless_return = "allow"
 
 [dependencies]
 md-5 = "0.10"

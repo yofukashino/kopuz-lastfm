@@ -109,13 +109,13 @@ impl Tracker {
         self.pause(now);
         let mut output = vec![];
 
-        if let Some(track) = self.current.take() {
-            if scrobble_eligible(track.duration_secs, self.played_secs) {
-                output.push(Action::Scrobble {
-                    track: track,
-                    started_unix: self.started_unix,
-                });
-            }
+        if let Some(track) = self.current.take()
+            && scrobble_eligible(track.duration_secs, self.played_secs)
+        {
+            output.push(Action::Scrobble {
+                track,
+                started_unix: self.started_unix,
+            });
         }
 
         self.played_secs = 0;
