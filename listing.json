@@ -1,0 +1,19 @@
+{
+  "id": "lastfm",
+  "name": "last.fm",
+  "version": "{{VERSION}}",
+  "api": "0.2",
+  "description": "Scrobbles what you play to Last.fm and updates your now playing.",
+  "author": "Nanakusa",
+  "homepage": "https://github.com/yofukashino/kopuz-lastfm",
+  "services": [],
+  "network": ["ws.audioscrobbler.com"],
+  "manifest": {
+    "url": "{{BASE_URL}}/kopuz-plugin.toml",
+    "sha256": "{{MANIFEST_SHA256}}"
+  },
+  "component": {
+    "url": "{{BASE_URL}}/plugin.wasm",
+    "sha256": "{{COMPONENT_SHA256}}"
+  }
+}

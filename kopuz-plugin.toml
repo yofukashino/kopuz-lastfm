@@ -1,5 +1,5 @@
 id = "lastfm"
-name = "Last.fm"
+name = "last.fm"
 version = "0.1.0"
 api = "0.2"
 description = "Scrobbles what you play to Last.fm and updates your now playing."
