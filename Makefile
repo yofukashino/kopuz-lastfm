@@ -1,6 +1,6 @@
 .PHONY: build cargo-build clean-build bundle clean package
 
-BASE_URL = https://github.com/yofukashino/kopuz-lastfm/releases/download/$(GITHUB_REF_NAME)
+BASE_URL = https://github.com/yofukashino/kopuz-lastfm/releases/download
 
 build:
 	cargo build --release --target wasm32-wasip2

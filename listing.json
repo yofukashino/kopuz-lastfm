@@ -9,11 +9,11 @@
   "services": [],
   "network": ["ws.audioscrobbler.com", "www.last.fm"],
   "manifest": {
-    "url": "{{BASE_URL}}/{{VERSION}}/kopuz-plugin.toml",
+    "url": "{{BASE_URL}}/v{{VERSION}}/kopuz-plugin.toml",
     "sha256": "{{MANIFEST_SHA256}}"
   },
   "component": {
-    "url": "{{BASE_URL}}/{{VERSION}}/plugin.wasm",
+    "url": "{{BASE_URL}}/v{{VERSION}}/plugin.wasm",
     "sha256": "{{COMPONENT_SHA256}}"
   }
 }
