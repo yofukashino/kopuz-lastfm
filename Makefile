@@ -25,9 +25,8 @@ clean:
 
 package:
 	make bundle
-	sed \
+	sed -e "s|{{BASE_URL}}|$(BASE_URL)|g" \
 		-e "s|{{VERSION}}|$$(sed -n 's/^version = \"\(.*\)\"/\1/p' kopuz-plugin.toml | head -n1)|g" \
-		-e 's|{{BASE_URL}}|https://github.com/yofukashino/kopuz-lastfm/releases/download/|g' \
 		-e "s|{{MANIFEST_SHA256}}|$$(sha256sum dist/kopuz-plugin.toml | cut -d' ' -f1)|g" \
 		-e "s|{{COMPONENT_SHA256}}|$$(sha256sum dist/plugin.wasm | cut -d' ' -f1)|g" \
 		listing.json > dist/listing.json
