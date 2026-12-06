@@ -7,7 +7,10 @@
   "author": "Nanakusa",
   "homepage": "https://github.com/yofukashino/kopuz-lastfm",
   "services": [],
-  "network": ["ws.audioscrobbler.com", "www.last.fm"],
+  "network": [
+    "ws.audioscrobbler.com",
+    "www.last.fm"
+  ],
   "integration": true,
   "manifest": {
     "url": "{{BASE_URL}}/v{{VERSION}}/kopuz-plugin.toml",
