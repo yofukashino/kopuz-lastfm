@@ -13,7 +13,7 @@ cargo-build:
 
 clean-build:
 	rm -rf target dist
-	build
+	make build
 
 bundle:
 	rm -rf target dist
