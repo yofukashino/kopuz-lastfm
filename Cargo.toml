@@ -1,0 +1,29 @@
+[package]
+name = "kopuz-lastfm"
+version = "0.1.0"
+authors = ["Nanakusa"]
+edition = "2024"
+rust-version = "1.95.0"
+description = "Amuse API."
+license = "MIT"
+repository = "https://github.com/yofukashino/kopuz-lastfm"
+publish = false
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[lints.clippy]
+print_stdout = "deny"
+print_stderr = "deny"
+
+[dependencies]
+md-5 = "0.10"
+kopuz-plugin-sdk = { git = "https://github.com/Kopuz-org/kopuz" }
+serde_json = "1"
+
+[profile.release]
+opt-level = "s"
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true

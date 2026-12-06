@@ -1,0 +1,40 @@
+id = "lastfm"
+name = "Last.fm"
+version = "0.1.0"
+api = "0.2"
+description = "Scrobbles what you play to Last.fm and updates your now playing."
+
+[permissions]
+network = ["ws.audioscrobbler.com"]
+storage = "own"
+
+[integration]
+listens = ["playback"]
+
+[[integration.field]]
+key = "api_key"
+label = "API Key"
+kind = "text"
+required = true
+help = "https://www.last.fm/api/account/create"
+
+[[integration.field]]
+key = "secret"
+label = "Shared Secret"
+kind = "secret"
+required = true
+help = "https://www.last.fm/api/account/create (Kopuz keeps it as a secret)"
+
+[[integration.field]]
+key = "username"
+label = "Username"
+kind = "text"
+required = true
+help = "Username used for account sign-in."
+
+[[integration.field]]
+key = "password"
+label = "Password"
+kind = "secret"
+required = true
+help = "Password used for account sign-in; (Kopuz keeps it as a secret)."
