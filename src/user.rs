@@ -1,21 +1,13 @@
 use crate::requests::signed_request;
 use std::collections::BTreeMap;
 
-pub fn get_mobile_session_request(
-    api_key: &str,
-    secret: &str,
-    username: &str,
-    password: &str,
-) -> BTreeMap<String, String> {
+pub fn get_session_request(api_key: &str, secret: &str, token: &str) -> BTreeMap<String, String> {
     return signed_request(
-        "auth.getMobileSession",
+        "auth.getSession",
         api_key,
         secret,
         None,
-        &[
-            ("username", username.to_owned()),
-            ("password", password.to_owned()),
-        ],
+        &[("token", token.to_owned())],
     );
 }
 

@@ -5,22 +5,22 @@ pub mod scrobbler;
 pub mod user;
 pub mod util;
 
-use crate::consts::{API_ROOT, RETRY_AFTER_SECS};
+use crate::consts::{API_ROOT, CALLBACK_PATH, CALLBACK_PORT, LAST_FM_AUTH_API, RETRY_AFTER_SECS, SESSION_SLOT};
 use crate::retries::Retries;
 use crate::scrobbler::{Action, Tracker};
 
 use kopuz_plugin_sdk::SourceError;
+use kopuz_plugin_sdk::browser;
 use kopuz_plugin_sdk::http::Client;
 use kopuz_plugin_sdk::integration::{Integration, PlaybackEvent, Settings, storage};
 use std::cell::RefCell;
 use std::collections::BTreeMap;
+use url::Url;
 
 pub struct LastFm {
     http: Client,
     key: String,
     secret: String,
-    username: String,
-    password: String,
     sk: RefCell<String>,
     sign_in_failed_at: RefCell<Option<u64>>,
     tracker: RefCell<Tracker>,
@@ -76,32 +76,45 @@ impl LastFm {
     }
 
     fn can_sign_in(&self) -> bool {
-        return !self.signed_in()
-            && !self.key.is_empty()
-            && !self.secret.is_empty()
-            && !self.username.is_empty()
-            && !self.password.is_empty();
+        return !self.signed_in() && !self.key.is_empty() && !self.secret.is_empty();
     }
 
-    fn sign_in(&self) -> Result<(), SourceError> {
-        let request = user::get_mobile_session_request(
-            &self.key,
-            &self.secret,
-            &self.username,
-            &self.password,
-        );
+    fn browser_sign_in(&self) -> Result<(), SourceError> {
+        if self.key.is_empty() || self.secret.is_empty() {
+            return Err(SourceError::InvalidInput(
+                "last.fm needs the API key and shared secret".into(),
+            ));
+        }
 
-        let body = self.call(&request).map_err(|f| f.error)?;
-        let session_key = user::parse_session_key(&body)
-            .ok_or_else(|| SourceError::Backend("last.fm sent no session".into()))?;
+        let authorize_url = Url::parse_with_params(
+            &LAST_FM_AUTH_API,
+            &[
+                ("api_key", self.key.to_owned()),
+                (
+                    "cb",
+                    format!("http://127.0.0.1:{CALLBACK_PORT}{CALLBACK_PATH}").to_owned(),
+                ),
+            ],
+        )
+        .map_err(|e| SourceError::Backend(e.to_string()))?;
 
-        if let Err(e) = storage::put(&util::storage_key(&self.username), session_key.as_bytes()) {
+        let token = browser::sign_in(authorize_url.as_str(), CALLBACK_PORT, CALLBACK_PATH)
+            .map_err(|e| SourceError::Backend(browser::message(&e)))?
+            .param("token")
+            .ok_or_else(|| SourceError::Backend("last.fm sent no token".into()))?;
+
+        let session_key = user::parse_session_key(
+            &self
+                .call(&user::get_session_request(&self.key, &self.secret, &token))
+                .map_err(|f| f.error)?,
+        )
+        .ok_or_else(|| SourceError::Backend("last.fm sent no session".into()))?;
+
+        if let Err(e) = storage::put(&util::storage_key(SESSION_SLOT), session_key.as_bytes()) {
             kopuz_plugin_sdk::warn!("could not keep the last.fm session: {e}");
         }
 
         *self.sk.borrow_mut() = session_key;
-        *self.sign_in_failed_at.borrow_mut() = None;
-
         Ok(())
     }
 
@@ -119,7 +132,7 @@ impl LastFm {
             return false;
         }
 
-        return match self.sign_in() {
+        return match self.browser_sign_in() {
             Ok(()) => true,
             Err(e) => {
                 kopuz_plugin_sdk::warn!("last.fm sign-in failed: {}", e.message());
@@ -152,18 +165,15 @@ impl LastFm {
 
 impl Integration for LastFm {
     fn open(settings: Settings) -> Self {
-        let username = settings.get("username").unwrap_or_default().to_owned();
-        let sk = storage::get(&util::storage_key(&username))
+        let sk = storage::get(&util::storage_key(SESSION_SLOT))
             .ok()
             .flatten()
             .and_then(|b| String::from_utf8(b).ok())
             .unwrap_or_default();
 
         return LastFm {
-            username,
             key: settings.get("api_key").unwrap_or_default().to_owned(),
             secret: settings.get("secret").unwrap_or_default().to_owned(),
-            password: settings.get("password").unwrap_or_default().to_owned(),
             sign_in_failed_at: RefCell::new(None),
             tracker: RefCell::new(Tracker::default()),
             retries: RefCell::new(Retries::default()),
@@ -174,7 +184,7 @@ impl Integration for LastFm {
 
     fn validate(&self) -> Result<(), SourceError> {
         if self.can_sign_in() {
-            return self.sign_in();
+            return self.browser_sign_in();
         }
         if self.signed_in() {
             return Ok(());

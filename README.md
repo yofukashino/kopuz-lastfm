@@ -8,8 +8,7 @@ API Keys are not provided and users shall get it themselves, refer to setup inst
 ## Setup
 
 - Get API key and shared secret from https://www.last.fm/api/account/create. 
-- Set a password for account if it doesn't exist already.
-- Under Connectivity enter API key, shared secret, username and password. Accounts without a last.fm password cannot use this.
+- Under Connectivity enter API key, shared secret, then turn it on. 
 
 ## Building
 
