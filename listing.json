@@ -12,6 +12,7 @@
     "www.last.fm"
   ],
   "integration": true,
+  "storage":"own",
   "manifest": {
     "url": "{{BASE_URL}}/v{{VERSION}}/kopuz-plugin.toml",
     "sha256": "{{MANIFEST_SHA256}}"
